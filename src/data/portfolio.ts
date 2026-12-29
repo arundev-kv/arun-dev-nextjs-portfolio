@@ -1,387 +1,226 @@
 import type { PortfolioData } from '@/types/portfolio';
 
+const EMAIL = 'arundevkv1@gmail.com';
+const PHONE = '+91 81299 25632';
+const LINKEDIN = 'https://www.linkedin.com/in/arun-dev-k-v-658b7899';
+
 /**
  * Portfolio content lives here so it can be reviewed and updated without
- * touching presentation components. Keep claims concrete and non-proprietary.
+ * touching presentation components. Keep claims concrete, non-proprietary,
+ * and consistent with the résumé in content/resume/.
  */
 export const portfolio: PortfolioData = {
   profile: {
     name: 'Arun Dev K V',
-    eyebrow: 'Mobile systems engineer · Kochi, India',
-    headline: 'I build mobile systems that survive reality.',
-    shortBio:
-      'React Native is my core. I work outward from the app—into identity, APIs, data, release pipelines, and the signals that make production software diagnosable.',
-    about: [
-      'I am a software engineer focused on cross-platform mobile applications with React Native, JavaScript, and TypeScript. My work follows an application beyond the screen: native dependencies, authentication, backend contracts, data access, build systems, distribution, and production behaviour.',
-      'I am most useful when the failure is not obvious. I like tracing a problem across boundaries—iOS versus Android, app versus identity provider, request versus API, procedure versus database—until the system tells a coherent story.',
-      'Backend engineering is a complementary strength, not a replacement for my mobile identity. I am currently expanding into C# and modern .NET to become more effective across the complete application path.',
-    ],
+    role: 'Senior React Native Engineer',
     location: 'Kochi, Kerala, India',
-    availability: 'Open to meaningful engineering conversations',
-    socialLinks: [
-      {
-        label: 'LinkedIn',
-        href: 'https://www.linkedin.com/in/arun-dev-k-v-658b7899',
-      },
+    headline: 'I build mobile apps that hold up in production.',
+    intro:
+      'I’m Arun, a senior React Native engineer in Kochi. I ship iOS and Android apps and look after what they depend on: sign-in, APIs, data, builds and releases.',
+    about: [
+      'I specialise in React Native, TypeScript and JavaScript. For more than nine years I have followed software past the screen, into native modules, authentication, backend services, databases and the pipelines that get an app onto someone’s phone.',
+      'I’m most useful when the cause isn’t obvious: a login that only fails on Android, a build that works locally but won’t archive, a notification that never appears on one brand of phone. I trace the problem across each boundary until the evidence points to one place, then fix it there.',
     ],
+    availability: 'Open to conversations about mobile engineering work',
+    linkedin: LINKEDIN,
+    email: EMAIL,
+    phone: PHONE,
     contactLinks: [
-      {
-        label: 'Email',
-        value: 'arundevkv1@gmail.com',
-        href: 'mailto:arundevkv1@gmail.com',
-      },
-      {
-        label: 'Phone',
-        value: '+91 81299 25632',
-        href: 'tel:+918129925632',
-      },
+      { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+      { label: 'Phone', value: PHONE, href: 'tel:+918129925632' },
       {
         label: 'WhatsApp',
-        value: 'Start a conversation',
+        value: 'Send a message',
         href: 'https://wa.me/918129925632?text=Hi%20Arun%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect.',
         external: true,
       },
+      { label: 'LinkedIn', value: 'View profile', href: LINKEDIN, external: true },
     ],
   },
   facts: [
-    { value: '2017', label: 'Shipping production software since' },
-    { value: 'iOS + Android', label: 'One product, two native realities' },
-    { value: 'Code → Release', label: 'Engineering scope' },
+    { value: '9+ years', label: 'building production software' },
+    { value: 'iOS and Android', label: 'from one React Native codebase' },
+    { value: '10,000+ users', label: 'on a Node.js backend I modernised' },
   ],
   experience: [
     {
       id: 'zero-pixels',
-      kind: 'work',
-      startYear: '2021',
-      period: 'Oct 2021 — Present',
-      title: 'Senior Software Developer',
       organization: 'Zero Pixels',
-      location: 'Kochi, Kerala, India',
+      location: 'Kochi, Kerala',
+      period: 'Oct 2021 – present',
+      roles: [{ title: 'Senior Software Developer', period: 'Oct 2021 – present' }],
       summary:
-        'Building and maintaining application experiences with a strong emphasis on React Native and the production systems around mobile delivery.',
-      focus: [
-        'React Native',
-        'TypeScript',
-        'Authentication',
-        'API integration',
-        'Mobile release engineering',
+        'I build and maintain production React Native apps for iOS and Android, from feature delivery through to release and support.',
+      highlights: [
+        {
+          label: 'Modernisation',
+          text: 'Drive React Native upgrades across complex apps, resolving conflicts between Hermes, native modules, CocoaPods, Gradle, Kotlin, Xcode and the Android SDK and NDK.',
+        },
+        {
+          label: 'Authentication',
+          text: 'Engineer Auth0 sign-in with Universal Login, iOS Universal Links, Android App Links and token-aware API calls across several environments.',
+        },
+        {
+          label: 'Interactive maps',
+          text: 'Build account maps that load data by visible area, with clustering, location search, zoom-aware behaviour and marker rendering tuned for each platform.',
+        },
+        {
+          label: 'Notifications',
+          text: 'Deliver push through FCM, APNs and Notifee, covering foreground, background and terminated states, permissions, channels and device-vendor differences.',
+        },
+        {
+          label: 'Release',
+          text: 'Support repeatable delivery with Azure Pipelines, build variants, signing and provisioning, through TestFlight and Google Play.',
+        },
+        {
+          label: 'Services and access',
+          text: 'Integrate enterprise REST APIs with role- and policy-based access using RBAC and Open Policy Agent, and trace faults into Node.js, MongoDB, PostgreSQL and Oracle.',
+        },
       ],
-      detail: [
-        {
-          label: 'Application layer',
-          text: 'Cross-platform mobile implementation and maintenance across iOS and Android, including native dependencies, permissions, navigation, SDK integrations, and environment-aware configuration.',
-        },
-        {
-          label: 'Production path',
-          text: 'Practical involvement in build, signing, distribution, CI/CD, logging, notifications, and the investigation of behaviour that differs between local builds and real devices.',
-        },
-        {
-          label: 'Systems view',
-          text: 'Working across authentication, REST APIs, data access, and application monitoring when a mobile issue crosses service boundaries.',
-        },
-      ],
-      sourceNote:
-        'Employer and dates are based on Arun’s public professional profile. Project details remain intentionally non-proprietary.',
     },
     {
-      id: 'pits-software-engineer',
-      kind: 'work',
-      startYear: '2018',
-      period: 'Dec 2018 — Oct 2021',
-      title: 'Software Engineer',
+      id: 'pit-solutions',
       organization: 'PIT Solutions',
-      location: 'Thiruvananthapuram, Kerala, India',
+      location: 'Thiruvananthapuram, Kerala',
+      period: 'Sep 2017 – Oct 2021',
+      roles: [
+        { title: 'Software Engineer', period: 'Dec 2018 – Oct 2021' },
+        { title: 'Associate Software Engineer', period: 'Sep 2017 – Dec 2018' },
+      ],
       summary:
-        'Progressed from associate to software engineer while developing production experience across mobile and JavaScript application delivery.',
-      focus: ['React Native', 'JavaScript', 'React', 'iOS / Android', 'REST APIs'],
-      detail: [
+        'I started my career here and grew from associate to software engineer, working on mobile, frontend and backend code for client projects.',
+      highlights: [
         {
-          label: 'Core practice',
-          text: 'Cross-platform application development, API integration, platform troubleshooting, and maintenance in a client-services engineering environment.',
+          label: 'Backend modernisation',
+          text: 'Improved performance and upgraded versions on a live, legacy Node.js application serving more than 10,000 users.',
         },
         {
-          label: 'Engineering growth',
-          text: 'Built the foundation for investigating framework compatibility, native build behaviour, and the operational details behind releasing mobile software.',
+          label: 'Application delivery',
+          text: 'Turned product requirements into maintainable JavaScript applications, and diagnosed issues across client, API and data layers.',
         },
       ],
-      sourceNote: 'Role and dates are based on Arun’s public professional profile.',
-    },
-    {
-      id: 'pits-associate',
-      kind: 'work',
-      startYear: '2017',
-      period: 'Sep 2017 — Dec 2018',
-      title: 'Associate Software Engineer',
-      organization: 'PIT Solutions',
-      location: 'Thiruvananthapuram, Kerala, India',
-      summary:
-        'Started a professional software engineering career and moved from academic foundations into maintained, released application code.',
-      focus: ['JavaScript', 'Application development', 'Git', 'API integration'],
-      detail: [
-        {
-          label: 'Foundation',
-          text: 'Learned production workflows, asynchronous application behaviour, collaborative delivery, and the discipline of changing existing systems safely.',
-        },
-      ],
-      sourceNote: 'Role and dates are based on Arun’s public professional profile.',
     },
   ],
   capabilities: [
     {
       id: 'mobile',
-      index: '01',
-      title: 'React Native & mobile application engineering',
-      shortTitle: 'Mobile core',
-      confidence: 'primary',
+      title: 'React Native and mobile',
       description:
-        'Cross-platform implementation and maintenance, framework upgrades, native module compatibility, performance investigation, environment configuration, permissions, navigation, and SDK integration.',
+        'The centre of my work: cross-platform features, framework upgrades, native module compatibility, navigation, maps, permissions and performance.',
       technologies: [
         'React Native',
         'TypeScript',
         'JavaScript',
+        'React',
+        'Hermes',
         'React Navigation',
         'Reanimated',
-        'React Native Screens',
         'React Native Maps',
       ],
     },
     {
       id: 'native-release',
-      index: '02',
-      title: 'Native build, signing & release systems',
-      shortTitle: 'Release path',
-      confidence: 'supporting',
-      description:
-        'The operational path from application code to installable software: Xcode archives, signing and entitlements, Gradle variants, native dependencies, versioning, testing tracks, and release troubleshooting.',
-      technologies: [
-        'Xcode',
-        'CocoaPods',
-        'Gradle',
-        'Kotlin tooling',
-        'TestFlight',
-        'Google Play Console',
-        'Azure Pipelines',
-      ],
+      title: 'Native builds and release',
+      description: 'Archives, signing, entitlements, build variants, versioning and store testing tracks.',
+      technologies: ['Xcode', 'CocoaPods', 'Gradle', 'Kotlin tooling', 'TestFlight', 'Google Play', 'Azure Pipelines'],
     },
     {
       id: 'identity',
-      index: '03',
-      title: 'Authentication & identity integration',
-      shortTitle: 'Identity',
-      confidence: 'supporting',
-      description:
-        'Application-level identity work with Auth0: Universal Login, SDK integration, callbacks, app links, token-aware API communication, environment configuration, and cross-platform troubleshooting.',
-      technologies: [
-        'Auth0',
-        'React Native Auth0',
-        'OAuth / OIDC concepts',
-        'Universal Links',
-        'Android App Links',
-      ],
+      title: 'Identity and access',
+      description: 'Sign-in journeys, callbacks, deep links, token lifecycle and policy-based authorisation.',
+      technologies: ['Auth0', 'OAuth 2.0 / OIDC', 'Universal Links', 'Android App Links', 'RBAC', 'Open Policy Agent'],
     },
     {
       id: 'backend',
-      index: '04',
-      title: 'Backend APIs & service reliability',
-      shortTitle: 'Service edge',
-      confidence: 'supporting',
-      description:
-        'Practical backend-facing engineering focused on REST contracts, authenticated requests, error behaviour, traceable logging, asynchronous work, connection management, and integration failures.',
-      technologies: [
-        'Node.js',
-        'REST APIs',
-        'Pino',
-        'pino-http',
-        'OpenTelemetry concepts',
-        'Prometheus concepts',
-      ],
+      title: 'Backend and APIs',
+      description: 'REST contracts, authenticated requests, error handling, traceable logs and service integration.',
+      technologies: ['Node.js', 'REST APIs', 'Pino', 'Azure DevOps'],
     },
     {
       id: 'data',
-      index: '05',
-      title: 'Data access & database integration',
-      shortTitle: 'Data layer',
-      confidence: 'supporting',
-      description:
-        'Investigating how APIs meet query contracts, procedure signatures, schema permissions, pagination, filtering, connection behaviour, and database migrations.',
-      technologies: [
-        'MongoDB',
-        'Mongoose',
-        'PostgreSQL',
-        'Oracle Database',
-        'SQL',
-        'Stored procedures',
-      ],
+      title: 'Data',
+      description: 'Queries, stored procedures, pagination and filtering, schema permissions and migrations.',
+      technologies: ['MongoDB', 'Mongoose', 'PostgreSQL', 'Oracle', 'SQL'],
     },
     {
       id: 'reliability',
-      index: '06',
-      title: 'Notifications, diagnostics & quality',
-      shortTitle: 'Reliability',
-      confidence: 'supporting',
-      description:
-        'Making mobile behaviour easier to understand through push-notification investigation, request identifiers, logs, metrics, analytics, crash diagnosis, and safer regression testing practices.',
-      technologies: [
-        'Firebase Cloud Messaging',
-        'Notifee',
-        'APNs',
-        'Heap',
-        'Application logging',
-        'Detox — exploring',
-      ],
+      title: 'Notifications and diagnostics',
+      description: 'Push behaviour, crash diagnosis, analytics and logs that explain what a device did.',
+      technologies: ['Firebase Cloud Messaging', 'APNs', 'Notifee', 'React Native Firebase', 'Heap'],
     },
   ],
-  skillGroups: [
-    {
-      confidence: 'primary',
-      label: 'Primary practice',
-      note: 'The technologies closest to Arun’s professional identity.',
-      technologies: ['React Native', 'JavaScript', 'TypeScript', 'React'],
-    },
-    {
-      confidence: 'supporting',
-      label: 'Production systems',
-      note: 'Used to take mobile applications from implementation through integration and release.',
-      technologies: [
-        'Xcode',
-        'CocoaPods',
-        'Gradle',
-        'Auth0',
-        'Node.js',
-        'REST APIs',
-        'MongoDB',
-        'PostgreSQL',
-        'Oracle',
-        'Azure Pipelines',
-        'FCM / APNs',
-        'Pino',
-      ],
-    },
-    {
-      confidence: 'expanding',
-      label: 'Currently expanding',
-      note: 'Active learning directions, deliberately separated from established specialization.',
-      technologies: [
-        'C#',
-        '.NET',
-        'ASP.NET Core Web API',
-        'Backend architecture',
-        'Automated mobile testing',
-      ],
-    },
-  ],
-  caseStudies: [
+  learning: {
+    text: 'I have working knowledge of C# and .NET, and I’m building on it to cover more of the path from app to database.',
+    technologies: ['C#', '.NET', 'ASP.NET Core', 'Automated mobile testing'],
+  },
+  fieldNotes: [
     {
       id: 'rn-upgrades',
-      number: 'Field note 01',
-      title: 'Upgrading React Native without treating versions as a checklist',
-      status: 'professional pattern',
+      title: 'Upgrading React Native',
       problem:
-        'A framework upgrade can change JavaScript behaviour, native build settings, SDK compatibility, and third-party dependencies at the same time.',
-      investigation:
-        'Map the compatibility surface first: React Native release changes, native module support, CocoaPods and Gradle requirements, build output, runtime warnings, and platform-specific regressions.',
-      reasoning:
-        'Separate upgrade failures from product regressions, make changes in reviewable increments, and validate both platforms instead of assuming shared code means shared behaviour.',
-      outcome:
-        'Publishable project outcome intentionally omitted until a non-proprietary example is added.',
-      technologies: ['React Native', 'Xcode', 'CocoaPods', 'Gradle'],
+        'One version bump can change JavaScript behaviour, native build settings, SDK requirements and third-party modules all at once.',
+      approach:
+        'I map what is affected before touching the version: release changes, native module support, CocoaPods and Gradle requirements. Then I upgrade in small, reviewable steps and check both platforms at each one.',
+      takeaway: 'Shared code does not mean shared behaviour. Test iOS and Android separately.',
+      technologies: ['React Native', 'Hermes', 'CocoaPods', 'Gradle'],
     },
     {
       id: 'auth0',
-      number: 'Field note 02',
-      title: 'Following authentication across app and browser boundaries',
-      status: 'professional pattern',
+      title: 'Fixing sign-in across app and browser',
       problem:
-        'Mobile authentication can fail across Universal Login, tenant configuration, callbacks, deep links, token handling, and the authenticated API request.',
-      investigation:
-        'Verify each boundary independently: Auth0 application settings, environment values, iOS Universal Links, Android App Links, SDK callbacks, token state, and API responses.',
-      reasoning:
-        'Treat the login journey as a distributed application flow rather than a single screen. A valid token does not prove that redirects, audiences, or backend expectations are correct.',
-      outcome:
-        'Publishable project outcome intentionally omitted until a non-proprietary example is added.',
-      technologies: ['Auth0', 'React Native Auth0', 'OAuth / OIDC', 'App Links'],
+        'A mobile login crosses the app, the browser, the identity provider and the API. It can fail at any handover and look the same to the user.',
+      approach:
+        'I verify each handover on its own: tenant settings, environment values, Universal Links and App Links, SDK callbacks, token state, and finally the API’s response.',
+      takeaway: 'A valid token doesn’t prove the redirect, the audience or the backend is right.',
+      technologies: ['Auth0', 'OAuth 2.0 / OIDC', 'Universal Links', 'App Links'],
     },
     {
       id: 'signing',
-      number: 'Field note 03',
-      title: 'Diagnosing build and signing failures from evidence',
-      status: 'professional pattern',
+      title: 'Diagnosing build and signing failures',
       problem:
-        'An app that works locally may still fail to archive, install, sign, or distribute when certificates, entitlements, variants, or native dependencies diverge.',
-      investigation:
-        'Read the complete build output, identify the failing phase, compare target and environment configuration, and verify signing assets before changing unrelated application code.',
-      reasoning:
-        'Build systems report chains of symptoms. The useful error is often earlier than the final failure, so diagnosis should preserve logs and reduce variables.',
-      outcome:
-        'Publishable project outcome intentionally omitted until a non-proprietary example is added.',
+        'An app that runs locally can still refuse to archive, sign, install or distribute when certificates, entitlements or variants drift apart.',
+      approach:
+        'I read the full build output, find the first phase that failed, and compare its target and environment settings. Signing assets get checked before any application code changes.',
+      takeaway: 'The useful error usually appears well before the last one.',
       technologies: ['Xcode', 'Code signing', 'Gradle', 'TestFlight'],
     },
     {
       id: 'notifications',
-      number: 'Field note 04',
-      title: 'Treating notifications as platform behaviour, not just payloads',
-      status: 'professional pattern',
+      title: 'Making push notifications dependable',
       problem:
-        'Push behaviour varies by app state, operating system, permission state, vendor implementation, and the interaction between FCM, APNs, and local display logic.',
-      investigation:
-        'Compare payloads and device state, isolate receipt from presentation, check platform permissions and channels, and reproduce on physical devices.',
-      reasoning:
-        'The same backend event can travel through different native paths. Testing must account for foreground, background, terminated, and device-specific conditions.',
-      outcome:
-        'Publishable project outcome intentionally omitted until a non-proprietary example is added.',
-      technologies: ['FCM', 'React Native Firebase', 'Notifee', 'APNs'],
+        'The same push can behave differently depending on app state, OS version, permissions and phone manufacturer.',
+      approach:
+        'I separate “did it arrive?” from “was it shown?”, compare payloads with device state, check permissions and channels, and reproduce the fault on physical devices.',
+      takeaway: 'Test foreground, background and terminated states as three different features.',
+      technologies: ['FCM', 'APNs', 'Notifee', 'React Native Firebase'],
     },
     {
       id: 'mobile-cicd',
-      number: 'Field note 05',
-      title: 'Making mobile delivery repeatable across environments',
-      status: 'professional pattern',
+      title: 'Making releases repeatable',
       problem:
-        'Manual versioning, environment selection, signing, and distribution create opportunities for configuration drift between development, staging, and production.',
-      investigation:
-        'Trace every mutable input in the release path, then make versions, environment files, build variants, signing steps, and testing-track delivery explicit in the pipeline.',
-      reasoning:
-        'Automation is valuable when it makes a release observable and reproducible—not merely when it turns commands into YAML.',
-      outcome:
-        'Publishable project outcome intentionally omitted until a non-proprietary example is added.',
+        'Manual versioning, environment selection and signing let development, staging and production drift apart.',
+      approach:
+        'I trace every input that can change between builds, then make versions, environment files, build variants and signing steps explicit in the pipeline.',
+      takeaway: 'A good pipeline shows you what it built, not only that it finished.',
       technologies: ['Azure Pipelines', 'Yarn', 'Xcode', 'Gradle'],
-    },
-    {
-      id: 'dotnet-learning',
-      number: 'Learning log 01',
-      title: 'Extending mobile systems thinking into .NET APIs',
-      status: 'learning project',
-      problem:
-        'Build stronger backend fluency without overstating a new technology as an established specialization.',
-      investigation:
-        'Develop small ASP.NET Core API exercises around validation, pagination, authentication, database access, error handling, testing, and deployment.',
-      reasoning:
-        'Mobile experience provides a useful consumer-side view of API quality. Learning the service side makes contracts, failures, and observability easier to reason about end to end.',
-      outcome:
-        'In progress. Add a repository and verified implementation notes when the learning project is ready to publish.',
-      technologies: ['C#', '.NET', 'ASP.NET Core', 'REST APIs'],
     },
   ],
   education: [
     {
-      period: '2014 — 2017',
-      degree: 'Master of Computer Applications',
-      field: 'Computer Science',
-      institution: 'Cochin University of Science and Technology',
+      period: '2014 – 2017',
+      title: 'Master of Computer Applications',
+      institution: 'Cochin University of Science and Technology (CUSAT)',
     },
     {
-      period: '2011 — 2014',
-      degree: 'Bachelor of Science',
-      field: 'Mathematics',
-      institution: 'St. Berchmans College',
+      period: '2011 – 2014',
+      title: 'Bachelor of Science in Mathematics',
+      institution: 'St. Berchmans College, Changanacherry',
       note: 'NCC “C” Certificate',
     },
-  ],
-  credentials: [
     {
-      issued: 'Issued Mar 2018',
+      period: 'March 2018',
       title: 'Microsoft Certified Professional',
-      issuer: 'Microsoft',
+      institution: 'Microsoft',
     },
   ],
 };

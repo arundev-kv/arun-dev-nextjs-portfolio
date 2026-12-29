@@ -1,12 +1,11 @@
 import AboutSection from '@/components/AboutSection';
-import BackgroundSection from '@/components/BackgroundSection';
-import CareerTrack from '@/components/CareerTrack';
+import EducationSection from '@/components/EducationSection';
 import FieldNotes from '@/components/FieldNotes';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
 import SiteHeader from '@/components/SiteHeader';
-import SystemsMap from '@/components/SystemsMap';
-import { portfolio } from '@/data/portfolio';
+import SkillsSection from '@/components/SkillsSection';
+import WorkSection from '@/components/WorkSection';
 
 export default function HomePage() {
   return (
@@ -15,13 +14,13 @@ export default function HomePage() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <AboutSection />
-        <CareerTrack items={portfolio.experience} />
-        <SystemsMap />
+        <WorkSection />
+        <SkillsSection />
         <FieldNotes />
-        <BackgroundSection />
+        <EducationSection />
       </main>
       <Footer />
     </>

@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // The homepage stays static. The résumé route runs on Netlify's Next.js runtime.
-  deploymentId: 'contrast-2026-10-16',
+  // Netlify sets DEPLOY_ID for each build, so open tabs pick up a new release.
+  deploymentId: process.env.DEPLOY_ID,
   trailingSlash: true,
   images: {
     unoptimized: true,

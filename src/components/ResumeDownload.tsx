@@ -2,33 +2,10 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
+import Icon from './Icon';
 
 type ResumeFormat = 'pdf' | 'docx';
 type Step = 'email' | 'choose';
-
-function DownloadIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14" />
-    </svg>
-  );
-}
-
-function ArrowUpRight() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M6 18 18 6M8 6h10v10" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="m4 4 12 12M16 4 4 16" />
-    </svg>
-  );
-}
 
 async function requestResume(email: string, format?: ResumeFormat) {
   const response = await fetch('/api/resume/', {
@@ -41,13 +18,13 @@ async function requestResume(email: string, format?: ResumeFormat) {
   if (contentType.includes('application/json')) {
     const data = (await response.json()) as { choose?: boolean; error?: string };
     if (!response.ok || data.error) {
-      throw new Error(data.error || 'The resume could not be downloaded.');
+      throw new Error(data.error || 'The résumé could not be downloaded.');
     }
     return data;
   }
 
   if (!response.ok) {
-    throw new Error('The resume could not be downloaded.');
+    throw new Error('The résumé could not be downloaded.');
   }
 
   const blob = await response.blob();
@@ -60,21 +37,17 @@ async function requestResume(email: string, format?: ResumeFormat) {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  // Safari can cancel the download if the URL is released straight away.
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
   return null;
 }
 
-export default function ResumeDownload({
-  variant,
-  index = 4,
-}: {
-  variant: 'hero' | 'contact';
-  index?: number;
-}) {
+export default function ResumeDownload({ variant }: { variant: 'hero' | 'contact' }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const inputId = useId();
   const titleId = useId();
+  const noteId = useId();
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
@@ -100,7 +73,7 @@ export default function ResumeDownload({
     resetDialog();
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
-    window.setTimeout(() => inputRef.current?.focus(), 0);
+    inputRef.current?.focus();
   };
 
   const submitEmail = async (event: FormEvent<HTMLFormElement>) => {
@@ -124,7 +97,7 @@ export default function ResumeDownload({
       }
       closeDialog();
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'The resume could not be downloaded.');
+      setError(requestError instanceof Error ? requestError.message : 'The résumé could not be downloaded.');
       setPending(false);
     }
   };
@@ -137,14 +110,20 @@ export default function ResumeDownload({
       await requestResume(email, format);
       closeDialog();
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'The resume could not be downloaded.');
+      setError(requestError instanceof Error ? requestError.message : 'The résumé could not be downloaded.');
       setPending(false);
     }
   };
 
+  const errorMessage = error ? (
+    <p className="dialog-error" role="alert">
+      {error}
+    </p>
+  ) : null;
+
   const dialog = (
     <dialog
-      className="dossier-dialog resume-dialog"
+      className="dialog"
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={resetDialog}
@@ -152,67 +131,50 @@ export default function ResumeDownload({
         if (event.target === event.currentTarget) closeDialog();
       }}
     >
-      <div className="dossier resume-dossier">
-        <header className="dossier-header">
-          <div>
-            <span className="dossier-index">RESUME</span>
-            <span>Download</span>
-          </div>
-          <button className="dossier-close" type="button" onClick={closeDialog} aria-label="Close resume download">
-            <CloseIcon />
+      <div className="dialog-body">
+        <header className="dialog-header">
+          <h2 id={titleId}>Download résumé</h2>
+          <button className="icon-button" type="button" onClick={closeDialog} aria-label="Close">
+            <Icon name="close" />
           </button>
         </header>
 
-        <div className="dossier-title">
-          <p>Portfolio copy</p>
-          <h3 id={titleId}>Download Resume</h3>
-        </div>
-
         {step === 'email' ? (
-          <form className="resume-form" onSubmit={submitEmail}>
-            <label htmlFor={inputId}>Enter your email id to download</label>
+          <form onSubmit={submitEmail}>
+            <label htmlFor={inputId}>Your email address</label>
             <input
               ref={inputRef}
               id={inputId}
               name="email"
               type="email"
               autoComplete="email"
-              inputMode="email"
               required
               value={email}
+              aria-describedby={noteId}
               onChange={(event) => setEmail(event.target.value)}
             />
-            <div className="resume-actions">
-              <button className="button button-primary" type="submit" disabled={pending}>
-                {pending ? 'Preparing' : 'Continue'}
-                <DownloadIcon />
-              </button>
-            </div>
-            {error ? (
-              <p className="resume-error" role="alert">
-                {error}
-              </p>
-            ) : null}
+            <p className="dialog-note" id={noteId}>
+              Your address is saved so Arun can see who downloaded his résumé. The PDF downloads straight away.
+            </p>
+            {errorMessage}
+            <button className="button button-primary" type="submit" disabled={pending}>
+              {pending ? 'Preparing…' : 'Download PDF'}
+              <Icon name="download" />
+            </button>
           </form>
         ) : (
-          <div className="resume-form">
-            <p className="resume-note">Choose Word or PDF</p>
-            <div className="resume-choices">
+          <>
+            <p>Which format would you like?</p>
+            {errorMessage}
+            <div className="dialog-choices">
               <button className="button button-primary" type="button" disabled={pending} onClick={() => chooseFormat('pdf')}>
-                {pending ? 'Preparing' : 'PDF'}
-                <DownloadIcon />
+                PDF
               </button>
               <button className="button" type="button" disabled={pending} onClick={() => chooseFormat('docx')}>
-                {pending ? 'Preparing' : 'Word'}
-                <DownloadIcon />
+                Word
               </button>
             </div>
-            {error ? (
-              <p className="resume-error" role="alert">
-                {error}
-              </p>
-            ) : null}
-          </div>
+          </>
         )}
       </div>
     </dialog>
@@ -222,17 +184,14 @@ export default function ResumeDownload({
     <>
       {variant === 'hero' ? (
         <button className="button" type="button" onClick={openDialog}>
-          Download Resume
-          <DownloadIcon />
+          Download résumé
+          <Icon name="download" />
         </button>
       ) : (
-        <button className="contact-channel" type="button" onClick={openDialog}>
-          <span className="contact-channel-index">{String(index).padStart(2, '0')}</span>
-          <span className="contact-channel-copy">
-            <span>Resume</span>
-            <strong>Download Resume</strong>
-          </span>
-          <ArrowUpRight />
+        <button className="contact-row" type="button" onClick={openDialog}>
+          <span>Résumé</span>
+          <strong>Download</strong>
+          <Icon name="download" />
         </button>
       )}
       {mounted ? createPortal(dialog, document.body) : null}

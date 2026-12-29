@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       const file = await buildPdf(label);
       return fileResponse(file, `${BASE_NAME}_${iso}.pdf`, 'application/pdf');
     } catch {
-      return jsonError(500, 'The resume could not be downloaded.');
+      return jsonError(500, 'The résumé could not be downloaded.');
     }
   }
 
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
 
     return jsonError(
       saveFailed ? 503 : 500,
-      saveFailed ? 'The download could not be saved. Try again.' : 'The resume could not be downloaded.',
+      saveFailed ? 'The download could not be saved. Try again.' : 'The résumé could not be downloaded.',
     );
   }
 }

@@ -1,12 +1,3 @@
-export type Confidence = 'primary' | 'supporting' | 'expanding';
-export type ExperienceKind = 'work' | 'education' | 'credential';
-export type CaseStudyStatus = 'professional pattern' | 'learning project';
-
-export interface SocialLink {
-  label: string;
-  href: string;
-}
-
 export interface ContactLink {
   label: string;
   value: string;
@@ -16,86 +7,69 @@ export interface ContactLink {
 
 export interface Profile {
   name: string;
-  eyebrow: string;
-  headline: string;
-  shortBio: string;
-  about: string[];
+  role: string;
   location: string;
+  headline: string;
+  intro: string;
+  about: string[];
   availability: string;
-  socialLinks: SocialLink[];
+  linkedin: string;
+  email: string;
+  phone: string;
   contactLinks: ContactLink[];
+}
+
+export interface Fact {
+  value: string;
+  label: string;
+}
+
+export interface Role {
+  title: string;
+  period: string;
 }
 
 export interface Experience {
   id: string;
-  kind: ExperienceKind;
-  startYear: string;
-  period: string;
-  title: string;
   organization: string;
   location: string;
+  period: string;
+  /** Most recent role first. */
+  roles: Role[];
   summary: string;
-  focus: string[];
-  detail: {
-    label: string;
-    text: string;
-  }[];
-  sourceNote: string;
+  highlights: { label: string; text: string }[];
 }
 
 export interface Capability {
   id: string;
-  index: string;
   title: string;
-  shortTitle: string;
-  confidence: Confidence;
   description: string;
   technologies: string[];
 }
 
-export interface SkillGroup {
-  confidence: Confidence;
-  label: string;
-  note: string;
-  technologies: string[];
-}
-
-export interface CaseStudy {
+export interface FieldNote {
   id: string;
-  number: string;
   title: string;
-  status: CaseStudyStatus;
   problem: string;
-  investigation: string;
-  reasoning: string;
-  outcome: string;
+  approach: string;
+  takeaway: string;
   technologies: string[];
 }
 
 export interface EducationItem {
   period: string;
-  degree: string;
-  field: string;
+  title: string;
   institution: string;
   note?: string;
 }
 
-export interface Credential {
-  issued: string;
-  title: string;
-  issuer: string;
-}
-
 export interface PortfolioData {
   profile: Profile;
-  facts: {
-    value: string;
-    label: string;
-  }[];
+  facts: Fact[];
   experience: Experience[];
+  /** The first entry is the core practice and is shown larger. */
   capabilities: Capability[];
-  skillGroups: SkillGroup[];
-  caseStudies: CaseStudy[];
+  learning: { text: string; technologies: string[] };
+  fieldNotes: FieldNote[];
   education: EducationItem[];
-  credentials: Credential[];
 }

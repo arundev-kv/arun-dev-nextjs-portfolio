@@ -1,67 +1,30 @@
 import { portfolio } from '@/data/portfolio';
 import ThemeToggle from './ThemeToggle';
 
-function ArrowUpRight() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16">
-      <path d="M4 12 12 4M5 4h7v7" />
-    </svg>
-  );
-}
+const LINKS = [
+  { href: '#work', label: 'Work' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#approach', label: 'Approach' },
+  { href: '#education', label: 'Education' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export default function SiteHeader() {
-  const linkedin = portfolio.profile.socialLinks[0];
-
   return (
-    <>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Arun Dev K V — back to top">
-          <span className="wordmark-mark">AD</span>
-          <span className="wordmark-copy">
-            <strong>Arun Dev K V</strong>
-            <small>Mobile systems engineer</small>
-          </span>
+    <header className="site-header">
+      <div className="container">
+        <a className="wordmark" href="#top">
+          {portfolio.profile.name}
         </a>
-
-        <nav className="site-nav" aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#systems">Systems</a>
-          <a href="#field-notes">Field notes</a>
-          <a href="#background">Background</a>
-          <a href="#contact">Contact</a>
+        <nav className="site-nav" aria-label="Primary">
+          {LINKS.map((link) => (
+            <a href={link.href} key={link.href}>
+              {link.label}
+            </a>
+          ))}
         </nav>
-
-        <div className="header-actions">
-          <ThemeToggle />
-          <a className="header-link" href={linkedin.href} target="_blank" rel="noreferrer">
-            <span>{linkedin.label}</span>
-            <ArrowUpRight />
-          </a>
-        </div>
-      </header>
-
-      <nav className="mobile-dock" aria-label="Mobile navigation">
-        <a href="#top">
-          <span>00</span>
-          Home
-        </a>
-        <a href="#work">
-          <span>01</span>
-          Work
-        </a>
-        <a href="#systems">
-          <span>02</span>
-          Systems
-        </a>
-        <a href="#field-notes">
-          <span>03</span>
-          Notes
-        </a>
-        <a href="#contact">
-          <span>04</span>
-          Contact
-        </a>
-      </nav>
-    </>
+        <ThemeToggle />
+      </div>
+    </header>
   );
 }

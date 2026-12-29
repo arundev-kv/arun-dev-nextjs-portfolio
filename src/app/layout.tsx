@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Space_Grotesk } from 'next/font/google';
+import { Hanken_Grotesk } from 'next/font/google';
 import { portfolio } from '@/data/portfolio';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
+const SITE_URL = 'https://arundevkv.netlify.app';
+const TITLE = 'Arun Dev K V | Senior React Native Engineer';
+const DESCRIPTION =
+  'Senior React Native engineer in Kochi, India, with 9+ years in software. iOS and Android apps, authentication, APIs, native builds and releases.';
 
-const ibmPlexMono = IBM_Plex_Mono({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -24,7 +22,6 @@ const themeScript = `
         ? saved
         : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
     } catch {
       document.documentElement.dataset.theme = 'light';
     }
@@ -34,39 +31,27 @@ const themeScript = `
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#f2f0e8',
+  themeColor: '#6b1a30',
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://arundevkv.netlify.app'),
-  title: 'Arun Dev K V — Mobile Systems Engineer',
-  description:
-    'React Native and mobile systems engineer working across iOS, Android, authentication, APIs, data, release pipelines, and application reliability.',
-  keywords: [
-    'Arun Dev K V',
-    'Mobile Systems Engineer',
-    'React Native Engineer',
-    'TypeScript',
-    'iOS',
-    'Android',
-    'Auth0',
-    'Node.js',
-    'Mobile CI/CD',
-    'Kochi Software Engineer',
-  ],
-  authors: [{ name: portfolio.profile.name, url: portfolio.profile.socialLinks[0].href }],
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  authors: [{ name: portfolio.profile.name, url: SITE_URL }],
   openGraph: {
-    title: 'Arun Dev K V — Mobile Systems Engineer',
-    description: 'React Native at the core. Identity, APIs, data, delivery, and reliability around it.',
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_IN',
     url: '/',
-    siteName: 'Arun Dev K V — Career Field Notes',
+    siteName: portfolio.profile.name,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Arun Dev K V — Mobile Systems Engineer',
-    description: 'React Native at the core. Systems thinking all the way to production.',
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
@@ -79,7 +64,7 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: portfolio.profile.name,
-    jobTitle: 'Software Engineer',
+    jobTitle: portfolio.profile.role,
     worksFor: {
       '@type': 'Organization',
       name: 'Zero Pixels',
@@ -94,10 +79,10 @@ export default function RootLayout({
         name: 'St. Berchmans College',
       },
     ],
-    url: portfolio.profile.socialLinks[0].href,
-    sameAs: [portfolio.profile.socialLinks[0].href],
-    email: portfolio.profile.contactLinks[0].value,
-    telephone: portfolio.profile.contactLinks[1].value,
+    url: SITE_URL,
+    sameAs: [portfolio.profile.linkedin],
+    email: portfolio.profile.email,
+    telephone: portfolio.profile.phone,
     knowsAbout: [
       'React Native',
       'Mobile application engineering',
@@ -109,11 +94,7 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={hankenGrotesk.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
